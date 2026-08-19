@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>XI TKJ 1 | Portal Resmi Kelas</title>
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --teal: #08a6a6;
+            --teal-dark: #08777d;
+            --cyan: #2bcaca;
+
+            --cream: #fffaf0;
+            --cream-light: #fffdf8;
+
+            --yellow: #ffd65a;
+            --yellow-light: #fff3bc;
+
+            --white: #ffffff;
+
+            --dark: #173b46;
+            --text: #60777d;
+            --muted: #8aa0a5;
+
+            --border: rgba(8, 166, 166, 0.13);
+
+            --shadow: 0 15px 40px rgba(23, 59, 70, 0.10);
+
+            --radius: 24px;
+        }
+
+        body {
+            font-family: "Poppins", "Inter", sans-serif;
+            color: var(--dark);
+
+            background:
+                radial-gradient(
+                    circle at 5% 5%,
+                    rgba(8, 166, 166, .10),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 95% 25%,
+                    rgba(255, 214, 90, .14),
+                    transparent 25%
+                ),
+                var(--cream);
+
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(255, 255, 255, .90);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid var(--border);
+
+            transition: .3s ease;
+        }
+
+        .nav-inner {
+            min-height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            color: var(--teal-dark);
+            font-weight: 800;
+        }
+
+        .brand-logo {
+            width: 45px;
+            height: 45px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 14px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--teal),
+                    var(--cyan)
+                );
+
+            box-shadow:
+                0 8px 20px rgba(8,166,166,.22);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 7px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: block;
+
+            padding: 9px 14px;
+
+            border-radius: 12px;
+
+            color: var(--text);
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: .3s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--yellow-light);
+            color: var(--teal-dark);
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            padding: 75px 0 55px;
+        }
+
+        .hero-grid {
+            display: grid;
+
+            grid-template-columns: 1.15fr .85fr;
+
+            gap: 45px;
+
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 14px;
+
+            margin-bottom: 20px;
+
+            border-radius: 50px;
+
+            background: var(--yellow-light);
+
+            color: #756000;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 8vw, 78px);
+
+            line-height: 1;
+
+            letter-spacing: -4px;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--teal);
+        }
+
+        .hero-subtitle {
+            max-width: 650px;
+
+            margin-bottom: 28px;
+
+            color: var(--text);
+
+            font-size: 17px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 13px 20px;
+
+            border-radius: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .3s ease;
+        }
+
+        .btn-primary {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--teal),
+                    var(--teal-dark)
+                );
+
+            box-shadow:
+                0 10px 25px rgba(8,166,166,.22);
+        }
+
+        .btn-secondary {
+            color: var(--teal-dark);
+
+            background: white;
+
+            border: 1px solid var(--border);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================================
+           HERO CARD
+        ===================================================== */
+
+        .hero-card {
+            padding: 22px;
+
+            border-radius: 30px;
+
+            background: rgba(255,255,255,.72);
+
+            backdrop-filter: blur(15px);
+
+            box-shadow: var(--shadow);
+
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        .hero-overlay {
+            position: relative;
+        }
+
+        .hero-photo {
+            height: 320px;
+
+            object-fit: cover;
+
+            border-radius: 22px;
+        }
+
+        .hero-overlay::after {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(8,70,75,.80),
+                    rgba(8,166,166,.05)
+                );
+        }
+
+        .hero-caption {
+            position: absolute;
+
+            z-index: 2;
+
+            left: 25px;
+            right: 25px;
+            bottom: 25px;
+
+            color: white;
+        }
+
+        .hero-caption h3 {
+            font-size: 24px;
+        }
+
+        .hero-caption p {
+            font-size: 13px;
+            opacity: .9;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+
+        /* =====================================================
+           SECTION
+        ===================================================== */
+
+        section {
+            padding: 75px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .section-label {
+            margin-bottom: 8px;
+
+            color: var(--teal);
+
+            font-size: 13px;
+            font-weight: 800;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            margin-bottom: 10px;
+
+            font-size: clamp(28px, 5vw, 42px);
+        }
+
+        .section-header p {
+            max-width: 650px;
+
+            margin: auto;
+
+            color: var(--text);
+        }
+
+
+        /* =====================================================
+           STATISTIK
+        ===================================================== */
+
+        .stats {
+            padding: 10px 0 70px;
+        }
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .stat-card {
+            padding: 25px;
+
+            text-align: center;
+
+            background: white;
+
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow);
+
+            transition: .3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .stat-number {
+            color: var(--teal);
+
+            font-size: 34px;
+            font-weight: 800;
+        }
+
+        .stat-card p {
+            color: var(--text);
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           STRUKTUR ORGANISASI
+        ===================================================== */
+
+        .organization {
+            background: rgba(255,255,255,.48);
+        }
+
+        .org-tree {
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 24px;
+        }
+
+        .org-row {
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 20px;
+
+            width: 100%;
+        }
+
+        .profile-card {
+            position: relative;
+
+            width: 255px;
+
+            padding: 22px;
+
+            overflow: hidden;
+
+            text-align: center;
+
+            background: rgba(255,255,255,.95);
+
+            border: 1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow);
+
+            transition: .35s ease;
+        }
+
+        .profile-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 5px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--teal),
+                    var(--yellow)
+                );
+        }
+
+        .profile-card:hover {
+            transform: translateY(-9px);
+
+            box-shadow:
+                0 22px 45px rgba(23,59,70,.16);
+        }
+
+        .avatar {
+            width: 115px;
+            height: 115px;
+
+            object-fit: cover;
+
+            margin: 5px auto 16px;
+
+            border-radius: 50%;
+
+            border: 5px solid white;
+
+            background: #e8fafa;
+
+            box-shadow:
+                0 8px 22px rgba(23,59,70,.14);
+
+            transition: .35s ease;
+        }
+
+        .profile-card:hover .avatar {
+            transform: scale(1.08);
+
+            box-shadow:
+                0 12px 28px rgba(8,166,166,.27);
+        }
+
+        .profile-card h3 {
+            margin-bottom: 7px;
+
+            font-size: 16px;
+        }
+
+        .position {
+            display: inline-block;
+
+            padding: 6px 11px;
+
+            border-radius: 50px;
+
+            background: #e6fafa;
+
+            color: var(--teal-dark);
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .wali {
+            width: 300px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    white,
+                    #efffff
+                );
+        }
+
+        .connector {
+            width: 2px;
+            height: 28px;
+
+            background:
+                linear-gradient(
+                    var(--teal),
+                    var(--yellow)
+                );
+
+            opacity: .6;
+        }
+
+
+        /* =====================================================
+           JADWAL PIKET
+        ===================================================== */
+
+        .piket-section {
+            background: var(--cream);
+        }
+
+        .day-tabs {
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-bottom: 30px;
+        }
+
+        .day-btn {
+            padding: 10px 18px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            background: white;
+
+            color: var(--text);
+
+            cursor: pointer;
+
+            font-weight: 700;
+
+            transition: .3s ease;
+        }
+
+        .day-btn:hover,
+        .day-btn.active {
+            color: white;
+
+            background: var(--teal);
+
+            border-color: var(--teal);
+
+            transform: translateY(-2px);
+        }
+
+        .schedule-grid {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .day-card {
+            display: none;
+
+            overflow: hidden;
+
+            background: white;
+
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow);
+
+            animation: fadeIn .4s ease;
+        }
+
+        .day-card.active {
+            display: block;
+        }
+
+        .day-image {
+            width: 100%;
+            height: 350px;
+
+            object-fit: cover;
+        }
+
+        .day-content {
+            padding: 25px;
+        }
+
+        .day-content h3 {
+            margin-bottom: 8px;
+
+            font-size: 23px;
+        }
+
+        .piket-description {
+            margin-bottom: 18px;
+
+            color: var(--text);
+
+            font-size: 13px;
+        }
+
+        .name-list {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 10px;
+
+            list-style: none;
+        }
+
+        .name-list li {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 11px;
+
+            border-radius: 12px;
+
+            background: #f3fbfb;
+
+            color: var(--text);
+
+            font-size: 13px;
+
+            transition: .25s ease;
+        }
+
+        .name-list li:hover {
+            background: #e4f8f8;
+
+            transform: translateX(4px);
+        }
+
+        .number {
+            min-width: 29px;
+            height: 29px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 8px;
+
+            background: var(--yellow);
+
+            color: #5e4b00;
+
+            font-size: 10px;
+
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           GALERI
+        ===================================================== */
+
+        .gallery {
+            background: #f4ffff;
+        }
+
+        .gallery-grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 22px;
+        }
+
+        .gallery-card {
+            overflow: hidden;
+
+            background: white;
+
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow);
+
+            cursor: pointer;
+
+            transition: .35s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 20px 45px rgba(23,59,70,.16);
+        }
+
+        .gallery-image-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-image {
+            height: 280px;
+
+            object-fit: cover;
+
+            transition: .5s ease;
+        }
+
+        .gallery-card:hover .gallery-image {
+            transform: scale(1.06);
+        }
+
+        .zoom-label {
+            position: absolute;
+
+            right: 15px;
+            bottom: 15px;
+
+            padding: 7px 11px;
+
+            border-radius: 50px;
+
+            background: rgba(255,255,255,.92);
+
+            color: var(--teal-dark);
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .gallery-info {
+            padding: 20px;
+        }
+
+        .activity-tag {
+            display: inline-block;
+
+            margin-bottom: 10px;
+
+            padding: 5px 10px;
+
+            border-radius: 50px;
+
+            background: #e7fbfb;
+
+            color: var(--teal-dark);
+
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .gallery-info h3 {
+            margin-bottom: 7px;
+
+            font-size: 19px;
+        }
+
+        .gallery-info p {
+            color: var(--text);
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           MODAL FOTO
+        ===================================================== */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 3000;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background: rgba(8,30,35,.88);
+
+            backdrop-filter: blur(8px);
+        }
+
+        .modal.show {
+            display: flex;
+
+            animation: fadeIn .25s ease;
+        }
+
+        .modal-box {
+            position: relative;
+
+            width: min(950px, 100%);
+
+            padding: 10px;
+
+            border-radius: 25px;
+
+            background: white;
+        }
+
+        .modal-box img {
+            width: 100%;
+
+            max-height: 80vh;
+
+            object-fit: contain;
+
+            border-radius: 18px;
+        }
+
+        .close-modal {
+            position: absolute;
+
+            z-index: 5;
+
+            top: 18px;
+            right: 18px;
+
+            width: 42px;
+            height: 42px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: white;
+
+            color: var(--dark);
+
+            font-size: 22px;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.15);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            padding: 48px 0;
+
+            text-align: center;
+
+            background: #143d46;
+
+            color: white;
+        }
+
+        .footer-logo {
+            width: 52px;
+            height: 52px;
+
+            display: grid;
+            place-items: center;
+
+            margin: 0 auto 15px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--teal),
+                    var(--yellow)
+                );
+
+            font-weight: 800;
+        }
+
+        footer h3 {
+            margin-bottom: 7px;
+        }
+
+        footer p {
+            color: rgba(255,255,255,.75);
+
+            font-size: 14px;
+        }
+
+        footer small {
+            display: block;
+
+            margin-top: 13px;
+
+            color: rgba(255,255,255,.48);
+        }
+
+
+        /* =====================================================
+           ANIMASI
+        ===================================================== */
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                width: 100%;
+                max-width: 650px;
+                margin: auto;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        /* =====================================================
+           HP
+        ===================================================== */
+
+        @media (max-width: 600px) {
+
+            .hero {
+                padding: 55px 0 35px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .hero-subtitle {
+                font-size: 14px;
+            }
+
+            section {
+                padding: 55px 0;
+            }
+
+            .profile-card,
+            .wali {
+                width: 100%;
+                max-width: 340px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .day-tabs {
+                justify-content: flex-start;
+
+                overflow-x: auto;
+
+                flex-wrap: nowrap;
+
+                padding-bottom: 5px;
+            }
+
+            .day-btn {
+                white-space: nowrap;
+            }
+
+            .name-list {
+                grid-template-columns: 1fr;
+            }
+
+            .day-image {
+                height: 250px;
+            }
+
+            .gallery-image {
+                height: 230px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ===================================================== -->
+
+    <nav class="navbar">
+
+        <div class="container nav-inner">
+
+            <a href="#beranda" class="brand">
+
+                <div class="brand-logo">
+                    TKJ
+                </div>
+
+                <span>
+                    XI TKJ 1
+                </span>
+
+            </a>
+
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#beranda">Beranda</a>
+                </li>
+
+                <li>
+                    <a href="#organisasi">Organisasi</a>
+                </li>
+
+                <li>
+                    <a href="#piket">Jadwal Piket</a>
+                </li>
+
+                <li>
+                    <a href="#galeri">Galeri</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         HERO / HEADER
+    ===================================================== -->
+
+    <header class="hero" id="beranda">
+
+        <div class="container hero-grid">
+
+            <div>
+
+                <div class="badge">
+                    ✦ PORTAL RESMI KELAS
+                </div>
+
+                <h1>
+                    XI <span>TKJ 1</span>
+                </h1>
+
+                <p class="hero-subtitle">
+
+                    Teknik Komputer & Jaringan 1 —
+                    Portal Resmi Struktur Organisasi
+                    & Kegiatan Kelas.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a
+                        href="#organisasi"
+                        class="btn btn-primary"
+                    >
+                        Lihat Struktur →
+                    </a>
+
+                    <a
+                        href="#galeri"
+                        class="btn btn-secondary"
+                    >
+                        Lihat Galeri
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-card">
+
+                <div class="hero-overlay">
+
+                    <img
+                        class="hero-photo"
+                        src="foto stuktur kelas/belajar bersama.jpeg"
+                        alt="Belajar Bersama XI TKJ 1"
+                    >
+
+                    <div class="hero-caption">
+
+                        <h3>
+                            XI TKJ 1
+                        </h3>
+
+                        <p>
+                            Connected by Technology,
+                            United by Friendship.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         STATISTIK
+    ===================================================== -->
+
+    <div class="stats">
+
+        <div class="container stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-number">
+                    7
+                </div>
+
+                <p>
+                    Pengurus Kelas
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-number">
+                    5
+                </div>
+
+                <p>
+                    Hari Piket
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-number">
+                    4
+                </div>
+
+                <p>
+                    Kegiatan Kelas
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         STRUKTUR ORGANISASI
+    ===================================================== -->
+
+    <section
+        class="organization"
+        id="organisasi"
+    >
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <div class="section-label">
+                    OUR TEAM
+                </div>
+
+                <h2>
+                    Struktur Organisasi
+                </h2>
+
+                <p>
+                    Struktur kepengurusan XI TKJ 1
+                    yang bertugas menjaga kekompakan,
+                    kedisiplinan, dan tanggung jawab kelas.
+                </p>
+
+            </div>
+
+
+            <div class="org-tree">
+
+
+                <!-- WALI KELAS -->
+
+                <div class="org-row">
+
+                    <div class="profile-card wali">
+
+                        <img
+                            class="avatar"
+                            src="foto stuktur kelas/wali kelas.png"
+                            alt="Pak Yaniko"
+                        >
+
+                        <h3>
+                            Pak Yaniko
+                        </h3>
+
+                        <span class="position">
+                            Wali Kelas
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="connector"></div>
+
+
+                <!-- KETUA DAN WAKIL -->
+
+                <div class="org-row">
+
+                    <div class="profile-card">
+
+                        <img
+                            class="avatar"
+                            src="foto stuktur kelas/ketua.jpg"
+                            alt="Jhon Terry Eka Ramadhani"
+                        >
+
+                        <h3>
+                            Jhon Terry Eka Ramadhani
+                        </h3>
+
+                        <span class="position">
+                            Ketua Kelas
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-card">
+
+                        <img
+                            class="avatar"
+                            src="foto stuktur kelas/wakil.jpg"
+                            alt="Calya Aqila Al Mouzavie"
+                        >
+
+                        <h3>
+                            Calya Aqila Al Mouzavie
+                        </h3>
+
+                        <span class="position">
+                            Wakil Ketua
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="connector"></div>
+
+
+                <!-- SEKRETARIS -->
+
+                <div class="org-row">
+
+                    <div class="profile-card">
+
+                        <img
+                            class="avatar"
+                            src="foto stuktur kelas/sekre1.jpg"
+                            alt="Naura Yuwan Ramandhita"
+                        >
+
+                        <h3>
+                            Naura Yuwan Ramandhita
+                        </h3>
+
+                        <span class="position">
+                            Sekretaris 1
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-card">
+
+                        <img
+                            class="avatar"
+                            src="foto stuktur kelas/sekre2.jpg"
+                            alt="Amelia Fransiska"
+                        >
+
+                        <h3>
+                            Amelia Fransiska
+                        </h3>
+
+                        <span class="position">
+                            Sekretaris 2
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BENDAHARA -->
+
+                <div class="org-row">
+
+                    <div class="profile-card">
+
+                        <img
+                            class="avatar"
+                            src="foto stuktur kelas/bendahara1.jpg"
+                            alt="Ajeng Ayu Siswati"
+                        >
+
+                        <h3>
+                            Ajeng Ayu Siswati
+                        </h3>
+
+                        <span class="position">
+                            Bendahara 1
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-card">
+
+                        <img
+                            class="avatar"
+                            src="foto stuktur kelas/bendahara2.jpg"
+                            alt="Farlitha As.Sabrin"
+                        >
+
+                        <h3>
+                            Farlitha As.Sabrin
+                        </h3>
+
+                        <span class="position">
+                            Bendahara 2
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         JADWAL PIKET
+    ===================================================== -->
+
+    <section
+        class="piket-section"
+        id="piket"
+    >
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <div class="section-label">
+                    CLASS SCHEDULE
+                </div>
+
+                <h2>
+                    Jadwal Piket
+                </h2>
+
+                <p>
+                    Pilih hari untuk melihat anggota
+                    yang bertugas menjaga kebersihan kelas.
+                </p>
+
+            </div>
+
+
+            <!-- TAB HARI -->
+
+            <div class="day-tabs">
+
+                <button
+                    class="day-btn active"
+                    data-day="senin"
+                >
+                    Senin
+                </button>
+
+                <button
+                    class="day-btn"
+                    data-day="selasa"
+                >
+                    Selasa
+                </button>
+
+                <button
+                    class="day-btn"
+                    data-day="rabu"
+                >
+                    Rabu
+                </button>
+
+                <button
+                    class="day-btn"
+                    data-day="kamis"
+                >
+                    Kamis
+                </button>
+
+                <button
+                    class="day-btn"
+                    data-day="jumat"
+                >
+                    Jumat
+                </button>
+
+            </div>
+
+
+
+            <div class="schedule-grid">
+
+
+                <!-- =================================================
+                     SENIN
+                ================================================== -->
+
+                <div
+                    class="day-card active"
+                    id="senin"
+                >
+
+                    <img
+                        class="day-image"
+                        src="foto stuktur kelas/piket senin.jpeg"
+                        alt="Piket Senin XI TKJ 1"
+                    >
+
+                    <div class="day-content">
+
+                        <h3>
+                            🟢 Piket Senin
+                        </h3>
+
+                        <p class="piket-description">
+                            Anggota yang bertugas membersihkan
+                            dan menjaga kelas pada hari Senin.
+                        </p>
+
+                        <ul class="name-list">
+
+                            <li>
+                                <span class="number">01</span>
+                                Muhammad Ridhlo Maulana Akbar
+                            </li>
+
+                            <li>
+                                <span class="number">02</span>
+                                M.Devan Abdika Bangsa
+                            </li>
+
+                            <li>
+                                <span class="number">03</span>
+                                Fabrianz Torino Putranzah
+                            </li>
+
+                            <li>
+                                <span class="number">04</span>
+                                Ahmad Zidan Alfadly
+                            </li>
+
+                            <li>
+                                <span class="number">05</span>
+                                Acha Bryan Firdaus
+                            </li>
+
+                            <li>
+                                <span class="number">06</span>
+                                Ahmad Khubaisy Muhsinin
+                            </li>
+
+                            <li>
+                                <span class="number">07</span>
+                                Juan Dzakwan Hisyam
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     SELASA
+                ================================================== -->
+
+                <div
+                    class="day-card"
+                    id="selasa"
+                >
+
+                    <img
+                        class="day-image"
+                        src="foto stuktur kelas/piket selasa.jpeg"
+                        alt="Piket Selasa XI TKJ 1"
+                    >
+
+                    <div class="day-content">
+
+                        <h3>
+                            🔵 Piket Selasa
+                        </h3>
+
+                        <p class="piket-description">
+                            Anggota yang bertugas membersihkan
+                            dan menjaga kelas pada hari Selasa.
+                        </p>
+
+                        <ul class="name-list">
+
+                            <li>
+                                <span class="number">01</span>
+                                Silva Talitha Dzakira
+                            </li>
+
+                            <li>
+                                <span class="number">02</span>
+                                Fizza Fahrian Dwidama
+                            </li>
+
+                            <li>
+                                <span class="number">03</span>
+                                Muhammad Farid Byantara Kusuma
+                            </li>
+
+                            <li>
+                                <span class="number">04</span>
+                                Khalil Azzam Mudji Maulinda
+                            </li>
+
+                            <li>
+                                <span class="number">05</span>
+                                Nico Putra Pramana
+                            </li>
+
+                            <li>
+                                <span class="number">06</span>
+                                Muhammad Akbar Brilian
+                            </li>
+
+                            <li>
+                                <span class="number">07</span>
+                                Ahmad Sony Fahreza
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     RABU
+                ================================================== -->
+
+                <div
+                    class="day-card"
+                    id="rabu"
+                >
+
+                    <img
+                        class="day-image"
+                        src="foto stuktur kelas/piket rabu.jpeg"
+                        alt="Piket Rabu XI TKJ 1"
+                    >
+
+                    <div class="day-content">
+
+                        <h3>
+                            🟡 Piket Rabu
+                        </h3>
+
+                        <p class="piket-description">
+                            Anggota yang bertugas membersihkan
+                            dan menjaga kelas pada hari Rabu.
+                        </p>
+
+                        <ul class="name-list">
+
+                            <li>
+                                <span class="number">01</span>
+                                Naura Yuwan Ramandhita
+                            </li>
+
+                            <li>
+                                <span class="number">02</span>
+                                Nadine Anindya Alfian Putri
+                            </li>
+
+                            <li>
+                                <span class="number">03</span>
+                                Amelia Fransiska Dyah C
+                            </li>
+
+                            <li>
+                                <span class="number">04</span>
+                                Reyghen Ethan Bradly Simanjuntak
+                            </li>
+
+                            <li>
+                                <span class="number">05</span>
+                                Theodorius Adi Fatlolon
+                            </li>
+
+                            <li>
+                                <span class="number">06</span>
+                                Calya Aqila Mouzavie
+                            </li>
+
+                            <li>
+                                <span class="number">07</span>
+                                Muhammad Yafiq Nadim Rafif
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     KAMIS
+                ================================================== -->
+
+                <div
+                    class="day-card"
+                    id="kamis"
+                >
+
+                    <img
+                        class="day-image"
+                        src="foto stuktur kelas/piket kamis.jpeg"
+                        alt="Piket Kamis XI TKJ 1"
+                    >
+
+                    <div class="day-content">
+
+                        <h3>
+                            🟠 Piket Kamis
+                        </h3>
+
+                        <p class="piket-description">
+                            Anggota yang bertugas membersihkan
+                            dan menjaga kelas pada hari Kamis.
+                        </p>
+
+                        <ul class="name-list">
+
+                            <li>
+                                <span class="number">01</span>
+                                Ayyub
+                            </li>
+
+                            <li>
+                                <span class="number">02</span>
+                                Ajeng Ayu Siswati
+                            </li>
+
+                            <li>
+                                <span class="number">03</span>
+                                Dhaniel Wahyu Bahtiar
+                            </li>
+
+                            <li>
+                                <span class="number">04</span>
+                                Ken Kanzan Makhfiyan
+                            </li>
+
+                            <li>
+                                <span class="number">05</span>
+                                Baskoro Gadang Widhyodono
+                            </li>
+
+                            <li>
+                                <span class="number">06</span>
+                                Raditya Satrio Abimanyu
+                            </li>
+
+                            <li>
+                                <span class="number">07</span>
+                                Farlitha As.Sabrin
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     JUMAT
+                ================================================== -->
+
+                <div
+                    class="day-card"
+                    id="jumat"
+                >
+
+                    <img
+                        class="day-image"
+                        src="foto stuktur kelas/piket jumat.jpeg"
+                        alt="Piket Jumat XI TKJ 1"
+                    >
+
+                    <div class="day-content">
+
+                        <h3>
+                            🔴 Piket Jumat
+                        </h3>
+
+                        <p class="piket-description">
+                            Anggota yang bertugas membersihkan
+                            dan menjaga kelas pada hari Jumat.
+                        </p>
+
+                        <ul class="name-list">
+
+                            <li>
+                                <span class="number">01</span>
+                                Zidni Nuro M
+                            </li>
+
+                            <li>
+                                <span class="number">02</span>
+                                Dwi Affandy
+                            </li>
+
+                            <li>
+                                <span class="number">03</span>
+                                Lintang Albrian Anwar
+                            </li>
+
+                            <li>
+                                <span class="number">04</span>
+                                Zanuar Eka Prasetya
+                            </li>
+
+                            <li>
+                                <span class="number">05</span>
+                                Queensha Aurellia
+                            </li>
+
+                            <li>
+                                <span class="number">06</span>
+                                Jhon Terry Eka Ramadhani
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         GALERI KEGIATAN
+    ===================================================== -->
+
+    <section
+        class="gallery"
+        id="galeri"
+    >
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <div class="section-label">
+                    CLASS MEMORIES
+                </div>
+
+                <h2>
+                    Galeri Kegiatan Kelas
+                </h2>
+
+                <p>
+                    Dokumentasi kegiatan dan momen
+                    kebersamaan Keluarga Besar XI TKJ 1.
+                </p>
+
+            </div>
+
+
+            <div class="gallery-grid">
+
+
+                <!-- LOMBA AGUSTUSAN -->
+
+                <article
+                    class="gallery-card"
+                    onclick="openModal(this)"
+                >
+
+                    <div class="gallery-image-wrapper">
+
+                        <img
+                            class="gallery-image"
+                            src="foto stuktur kelas/lomba agustusan.jpeg"
+                            alt="Lomba Agustusan XI TKJ 1"
+                        >
+
+                        <span class="zoom-label">
+                            🔍 Lihat Foto
+                        </span>
+
+                    </div>
+
+                    <div class="gallery-info">
+
+                        <span class="activity-tag">
+                            🇮🇩 KEMERDEKAAN
+                        </span>
+
+                        <h3>
+                            Lomba Agustusan
+                        </h3>
+
+                        <p>
+                            Kegiatan perlombaan dalam rangka
+                            memperingati Hari Kemerdekaan Indonesia
+                            sekaligus mempererat kekompakan kelas.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- MENGHIAS KELAS -->
+
+                <article
+                    class="gallery-card"
+                    onclick="openModal(this)"
+                >
+
+                    <div class="gallery-image-wrapper">
+
+                        <img
+                            class="gallery-image"
+                            src="foto stuktur kelas/menghias kelas.jpeg"
+                            alt="Menghias Kelas XI TKJ 1"
+                        >
+
+                        <span class="zoom-label">
+                            🔍 Lihat Foto
+                        </span>
+
+                    </div>
+
+                    <div class="gallery-info">
+
+                        <span class="activity-tag">
+                            🎨 KREATIVITAS
+                        </span>
+
+                        <h3>
+                            Menghias Kelas
+                        </h3>
+
+                        <p>
+                            Kegiatan kreatif bersama untuk membuat
+                            ruang kelas menjadi lebih nyaman,
+                            indah, dan menyenangkan.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- DRAMA KELAS -->
+
+                <article
+                    class="gallery-card"
+                    onclick="openModal(this)"
+                >
+
+                    <div class="gallery-image-wrapper">
+
+                        <img
+                            class="gallery-image"
+                            src="foto stuktur kelas/foto drama kelas.jpeg"
+                            alt="Drama Kelas XI TKJ 1"
+                        >
+
+                        <span class="zoom-label">
+                            🔍 Lihat Foto
+                        </span>
+
+                    </div>
+
+                    <div class="gallery-info">
+
+                        <span class="activity-tag">
+                            🎭 SENI & BUDAYA
+                        </span>
+
+                        <h3>
+                            Drama Kelas
+                        </h3>
+
+                        <p>
+                            Menampilkan kreativitas, keberanian,
+                            kerja sama, dan kekompakan melalui
+                            pertunjukan drama kelas.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- BELAJAR BERSAMA -->
+
+                <article
+                    class="gallery-card"
+                    onclick="openModal(this)"
+                >
+
+                    <div class="gallery-image-wrapper">
+
+                        <img
+                            class="gallery-image"
+                            src="foto stuktur kelas/belajar bersama.jpeg"
+                            alt="Belajar Bersama XI TKJ 1"
+                        >
+
+                        <span class="zoom-label">
+                            🔍 Lihat Foto
+                        </span>
+
+                    </div>
+
+                    <div class="gallery-info">
+
+                        <span class="activity-tag">
+                            📚 KEBERSAMAAN
+                        </span>
+
+                        <h3>
+                            Kebersihan & Belajar Bersama
+                        </h3>
+
+                        <p>
+                            Kegiatan menjaga kebersihan kelas
+                            sekaligus membangun kebersamaan
+                            melalui belajar bersama.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         MODAL GALERI
+    ===================================================== -->
+
+    <div
+        class="modal"
+        id="imageModal"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="close-modal"
+                onclick="closeModal()"
+                aria-label="Tutup foto"
+            >
+                ×
+            </button>
+
+            <img
+                id="modalImage"
+                src=""
+                alt="Preview foto"
+            >
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-logo">
+                TKJ
+            </div>
+
+            <h3>
+                XI TKJ 1
+            </h3>
+
+            <p>
+                Dibuat dengan semangat kebersamaan
+                oleh Keluarga Besar XI TKJ 1
+            </p>
+
+            <small>
+                © <span id="year"></span>
+                XI TKJ 1 — Teknik Komputer & Jaringan
+            </small>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* =================================================
+           TAB JADWAL PIKET
+        ================================================= */
+
+        const dayButtons =
+            document.querySelectorAll(".day-btn");
+
+        const dayCards =
+            document.querySelectorAll(".day-card");
+
+
+        dayButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                const selectedDay =
+                    this.dataset.day;
+
+
+                /* Hilangkan active dari semua tombol */
+
+                dayButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+
+                /* Aktifkan tombol yang dipilih */
+
+                this.classList.add("active");
+
+
+                /* Sembunyikan semua kartu */
+
+                dayCards.forEach(card => {
+                    card.classList.remove("active");
+                });
+
+
+                /* Tampilkan kartu sesuai hari */
+
+                const selectedCard =
+                    document.getElementById(selectedDay);
+
+
+                if (selectedCard) {
+                    selectedCard.classList.add("active");
+                }
+
+            });
+
+        });
+
+
+
+        /* =================================================
+           MODAL GALERI
+        ================================================= */
+
+        function openModal(card) {
+
+            const image =
+                card.querySelector(".gallery-image");
+
+            const modal =
+                document.getElementById("imageModal");
+
+            const modalImage =
+                document.getElementById("modalImage");
+
+
+            modalImage.src = image.src;
+
+            modalImage.alt = image.alt;
+
+            modal.classList.add("show");
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        function closeModal() {
+
+            const modal =
+                document.getElementById("imageModal");
+
+            modal.classList.remove("show");
+
+            document.body.style.overflow = "";
+
+        }
+
+
+        /* Klik area luar modal untuk menutup */
+
+        document
+            .getElementById("imageModal")
+            .addEventListener("click", function(event) {
+
+                if (event.target === this) {
+                    closeModal();
+                }
+
+            });
+
+
+        /* Tombol ESC */
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                closeModal();
+            }
+
+        });
+
+
+
+        /* =================================================
+           TAHUN OTOMATIS
+        ================================================= */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+
+        /* =================================================
+           EFEK NAVBAR SAAT SCROLL
+        ================================================= */
+
+        window.addEventListener("scroll", function () {
+
+            const navbar =
+                document.querySelector(".navbar");
+
+
+            if (window.scrollY > 30) {
+
+                navbar.style.boxShadow =
+                    "0 8px 30px rgba(23,59,70,.10)";
+
+            } else {
+
+                navbar.style.boxShadow =
+                    "none";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
